@@ -1,13 +1,11 @@
 'use strict'
 
+const NodeTest = require('node:test')
+
 const Seneca = require('seneca')
 const Shared = require('@seneca/store-test')
-const Lab = require('@hapi/lab')
-const lab = (exports.lab = Lab.script())
 
-const before = lab.before
-const after = lab.after
-const describe = lab.describe
+const { before, after, describe } = NodeTest
 
 // Connection settings match docker-compose.yml; override for other setups.
 const REDIS_HOST = process.env.SENECA_TEST_REDIS_HOST || '127.0.0.1'
@@ -24,6 +22,6 @@ describe('redis-basic', function () {
 
   Shared.basictest({
     seneca: si,
-    script: lab,
+    script: NodeTest,
   })
 })

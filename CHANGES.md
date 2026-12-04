@@ -22,10 +22,14 @@ published; its changes are part of this release.
   `load$` is set, and no longer replies with the Redis result count.
 * `lodash` moves from 4.15.0 to `^4.17.21`, which fixes known
   prototype-pollution advisories.
-* Tests run with `@hapi/lab` 26, `@seneca/entity` 29 and
-  `@seneca/store-test` 7 against Redis (`npm run services:up` starts
+* Tests run with `@seneca/entity` 29 and `@seneca/store-test` 7
+  against Redis (`npm run services:up` starts
   `redis:8.10`); tested on Node.js 26 with Redis 7. CI is provided as a
   patch in `.patches/`.
+* Tests run on the Node.js test runner (`node --test`), which is passed
+  to `@seneca/store-test` as its script. `@hapi/lab` and `@hapi/code`
+  are removed from the development dependencies. The 44 tests are the
+  same. The repository has an `.nvmrc` that selects Node.js 24.
 * `package-lock.json` is no longer committed.
 * Documentation reorganized into tutorials, how-to guides, reference
   and explanation under `docs/`.
