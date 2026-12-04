@@ -4,8 +4,8 @@
   "description": "Redis storage layer for Seneca framework",
   "main": "redis-store.js",
   "scripts": {
-    "test": "lab -v -P test -t 0",
-    "coverage": "lab -v -P test -t 80 -r html > docs/coverage.html",
+    "test": "node --test --test-timeout=11111 \"test/*.test.js\"",
+    "coverage": "node --test --test-timeout=11111 --experimental-test-coverage --test-coverage-include=redis-store.js --test-coverage-lines=80 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=test/lcov.info \"test/*.test.js\"",
     "annotate": "docco redis-store.js -o doc/annotated",
     "services:up": "docker compose up -d --wait",
     "services:down": "docker compose down -v",
@@ -56,8 +56,6 @@
     "redis": "2.6.2"
   },
   "devDependencies": {
-    "@hapi/code": "^9.0.3",
-    "@hapi/lab": "^26.0.1",
     "@seneca/entity": "^29.0.0",
     "@seneca/store-test": "^7.0.0",
     "docco": "0.7.x",

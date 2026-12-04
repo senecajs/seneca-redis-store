@@ -92,8 +92,10 @@ npm run services:down
 ```
 
 The tests use Seneca 4, `@seneca/entity` and `@seneca/store-test` from
-`devDependencies`. Details,
-including the environment variables, are in
+`devDependencies`, and run on the Node.js test runner (`node --test`);
+`.nvmrc` selects Node.js 24. `npm run coverage` also reports line
+coverage and writes `test/lcov.info`. Details, including the
+environment variables, are in
 [Run the tests locally](docs/how-to/run-the-tests-locally.md). The CI
 workflow is delivered as a patch in `.patches/` (see its README).
 
