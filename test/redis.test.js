@@ -16,12 +16,12 @@ const si = Seneca({ legacy: false }).test()
 si.use('@seneca/entity')
 si.use('..', { uri: 'redis://' + REDIS_HOST + ':' + REDIS_PORT })
 
-describe('redis-basic', function () {
+describe('redis-basic', function() {
   before(() => si.ready())
   after(() => si.close())
 
   Shared.basictest({
     seneca: si,
-    script: NodeTest,
+    script: NodeTest
   })
 })
