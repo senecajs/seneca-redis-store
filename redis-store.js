@@ -1,9 +1,10 @@
 'use strict'
 
 var Assert = require('assert')
+var Crypto = require('node:crypto')
+
 var _ = require('lodash')
 var Redis = require('redis')
-var Uuid = require('node-uuid')
 var NOSJ = require('nosj')
 
 var NAME = 'redis-store'
@@ -149,7 +150,7 @@ module.exports = function(opts) {
         if (ent.id$) {
           ent.id = ent.id$
         } else {
-          ent.id = Uuid()
+          ent.id = Crypto.randomUUID()
         }
       }
 
