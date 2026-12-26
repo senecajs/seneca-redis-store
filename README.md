@@ -102,7 +102,7 @@ workflow is delivered as a patch in `.patches/` (see its README).
 ## Background
 
 This plugin started in 2013 and uses the
-[redis](https://github.com/redis/node-redis) driver (version 2).
+[redis](https://github.com/redis/node-redis) driver (version 3).
 
 | Plugin | Seneca | Node.js | Redis |
 | ------ | ------ | ------- | ----- |

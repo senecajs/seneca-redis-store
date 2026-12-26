@@ -22,6 +22,10 @@ published; its changes are part of this release.
   `load$` is set, and no longer replies with the Redis result count.
 * `lodash` moves from 4.15.0 to `^4.17.21`, which fixes known
   prototype-pollution advisories.
+* `redis` moves from 2.6.2 to `^3.1.2`, which fixes a denial of service in
+  its monitor mode (GHSA-35q2-47q7-3pc3). The plugin does not use that mode.
+* New ids come from `crypto.randomUUID` of Node.js. The deprecated
+  dependency `node-uuid` is removed. Ids stay version 4 UUIDs.
 * Tests run with `@seneca/entity` 29 and `@seneca/store-test` 7
   against Redis (`npm run services:up` starts
   `redis:8.10`); tested on Node.js 26 with Redis 7. CI is provided as a
